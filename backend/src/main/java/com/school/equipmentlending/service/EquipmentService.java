@@ -49,11 +49,12 @@ public class EquipmentService {
         equipment.setName(equipmentDetails.getName());
         equipment.setCategory(equipmentDetails.getCategory());
         equipment.setCondition(equipmentDetails.getCondition());
+        Integer oldQuantity = equipment.getQuantity();
         equipment.setQuantity(equipmentDetails.getQuantity());
         equipment.setDescription(equipmentDetails.getDescription());
         
         // Update available quantity if total quantity changed
-        int quantityDifference = equipmentDetails.getQuantity() - equipment.getQuantity();
+        int quantityDifference = equipment.getQuantity() - oldQuantity;
         equipment.setAvailableQuantity(equipment.getAvailableQuantity() + quantityDifference);
         
         return equipmentRepository.save(equipment);
